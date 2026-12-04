@@ -1,0 +1,28 @@
+<?php
+// このソフトについて(版・利用規約)と、ロゴの表示
+if (!defined('IPCDO')) { http_response_code(403); exit; }
+
+function page_about()
+{
+    $terms = @file_get_contents(dirname(__DIR__, 2) . '/利用規約.txt');
+    layout_start('このソフトについて');
+    echo '<div class="card narrow"><h1>' . APP_NAME . ' ' . h(APP_VERSION) . '</h1>'
+        . '<p>社内・団体向けの簡易SNSです。株式会社アイ・ピー・コンサルタントが無料で提供しています。'
+        . 'サポートは行っておりません。最新の版と説明は <a href="https://github.com/' . APP_REPO . '" target="_blank" rel="noopener">GitHub の公開ページ</a>をご覧ください。</p>'
+        . '<h2 class="mt">利用規約</h2><pre class="terms">' . h($terms !== false ? $terms : '利用規約.txt が見つかりません。') . '</pre></div>';
+    layout_end();
+}
+
+// 管理者が設定したロゴ(ログイン前の画面でも表示するため、ログイン不要)
+function page_logo()
+{
+    $name = basename(setting('logo'));
+    $file = DATA_DIR . '/' . $name;
+    if ($name === '' || !preg_match('/^logo_[a-f0-9]+\.(png|jpg|gif)$/', $name) || !is_file($file)) { header('Location: assets/icon.svg'); exit; }
+    $ext = pathinfo($file, PATHINFO_EXTENSION);
+    header('Content-Type: ' . ['png' => 'image/png', 'jpg' => 'image/jpeg', 'gif' => 'image/gif'][$ext]);
+    header('Cache-Control: public, max-age=604800');
+    header('Content-Length: ' . filesize($file));
+    readfile($file);
+    exit;
+}
