@@ -16,7 +16,7 @@ function page_home()
     q('UPDATE users SET tl_seen_at = ? WHERE id = ?', [now(), $uid]);   // ここで「見た」ことにする
 
     layout_start('ホーム', 'home');
-    echo '<h1 class="hello">' . h(me()['name']) . ' さん <span class="muted">' . h(date('Y年n月j日')) . '(' . wday(date('Y-m-d')) . ')</span></h1>';
+    echo '<div class="hero"><span class="tl-avatar lg c' . ((int)me()['id'] % 6) . '" aria-hidden="true">' . h(mb_substr(me()['name'], 0, 1)) . '</span><div><p class="hero-date">' . h(date('Y年n月j日')) . '(' . wday(date('Y-m-d')) . ')</p><h1 class="hello">' . h(me()['name']) . ' さん、' . h(greeting()) . '</h1></div></div>';
     echo '<div class="tl-layout"><div class="tl-main">';
 
     // 投稿欄
@@ -47,7 +47,7 @@ function tl_post_html(array $p, $uid, $seen)
     $name = user_name($p['user_id']);
 
     $h = '<article class="card tl-post' . ($isNew ? ' new' : '') . '" id="tl' . $pid . '">';
-    $h .= '<div class="tl-head"><span class="tl-avatar" aria-hidden="true">' . h(mb_substr($name, 0, 1)) . '</span>'
+    $h .= '<div class="tl-head"><span class="tl-avatar c' . ((int)$p['user_id'] % 6) . '" aria-hidden="true">' . h(mb_substr($name, 0, 1)) . '</span>'
         . '<div class="tl-who"><b>' . h($name) . '</b><span class="muted small">' . h(dt($p['created_at'])) . ($isNew ? ' <span class="tag red">新着</span>' : '') . '</span></div>';
     if ($canDel) {
         $h .= '<form method="post" action="' . h(url('tl')) . '" class="tl-del" data-confirm="この投稿を削除しますか?">' . csrf_field()
@@ -69,7 +69,7 @@ function tl_post_html(array $p, $uid, $seen)
     $h .= '<div class="tl-comments">';
     foreach ($comments as $c) {
         $cn = user_name($c['user_id']);
-        $h .= '<div class="tl-c" id="tlc' . (int)$c['id'] . '"><span class="tl-avatar s" aria-hidden="true">' . h(mb_substr($cn, 0, 1)) . '</span><div class="tl-c-body"><b>' . h($cn) . '</b> <span class="muted small">' . h(dt($c['created_at'])) . '</span>';
+        $h .= '<div class="tl-c" id="tlc' . (int)$c['id'] . '"><span class="tl-avatar s c' . ((int)$c['user_id'] % 6) . '" aria-hidden="true">' . h(mb_substr($cn, 0, 1)) . '</span><div class="tl-c-body"><b>' . h($cn) . '</b> <span class="muted small">' . h(dt($c['created_at'])) . '</span>';
         if ((int)$c['user_id'] === $uid || is_admin()) {
             $h .= '<form method="post" action="' . h(url('tl')) . '" class="inline" data-confirm="このコメントを削除しますか?">' . csrf_field()
                 . '<input type="hidden" name="action" value="cdelete"><input type="hidden" name="id" value="' . (int)$c['id'] . '"><button type="submit" class="link small">削除</button></form>';
@@ -91,7 +91,7 @@ function home_side_cards($uid)
         $today = date('Y-m-d');
         $end = add_days($today, 6);
         $events = events_between($today, $end, [$uid]);
-        $h .= '<section class="card side"><div class="card-head"><h2>今日から1週間の予定</h2><a class="btn small primary" href="' . h(url('event_edit', ['date' => $today])) . '">+ 予定</a></div>';
+        $h .= '<section class="card side s-cal"><div class="card-head"><h2>今日から1週間の予定</h2><a class="btn small primary" href="' . h(url('event_edit', ['date' => $today])) . '">+ 予定</a></div>';
         $any = false;
         for ($d = $today; $d <= $end; $d = add_days($d, 1)) {
             $list = array_values(array_filter($events, function ($e) use ($d) { return event_on_day($e, $d); }));
@@ -109,7 +109,7 @@ function home_side_cards($uid)
     if (feature_on('circular')) {
         $circs = rows('SELECT c.*, r.opened_at FROM circular_recipients r JOIN circulars c ON c.id = r.circular_id WHERE r.user_id = ? AND r.confirmed_at IS NULL ORDER BY c.created_at DESC LIMIT 5', [$uid]);
         if ($circs) {
-            $h .= '<section class="card side"><div class="card-head"><h2>確認していない回覧板</h2></div><ul class="simple">';
+            $h .= '<section class="card side s-circ"><div class="card-head"><h2>確認していない回覧板</h2></div><ul class="simple">';
             foreach ($circs as $c) { $h .= '<li><a href="' . h(url('circ', ['id' => $c['id']])) . '">' . ($c['opened_at'] ? '' : '<span class="tag red">未読</span> ') . h($c['title']) . '</a></li>'; }
             $h .= '</ul></section>';
         }
@@ -117,14 +117,14 @@ function home_side_cards($uid)
     if (feature_on('board')) {
         $posts = rows('SELECT p.* FROM posts p LEFT JOIN post_reads r ON r.post_id = p.id AND r.user_id = ? WHERE r.read_at IS NULL OR r.read_at < p.activity_at ORDER BY p.pinned DESC, p.activity_at DESC LIMIT 5', [$uid]);
         if ($posts) {
-            $h .= '<section class="card side"><div class="card-head"><h2>読んでいない掲示板</h2></div><ul class="simple">';
+            $h .= '<section class="card side s-board"><div class="card-head"><h2>読んでいない掲示板</h2></div><ul class="simple">';
             foreach ($posts as $p) { $h .= '<li><a href="' . h(url('post', ['id' => $p['id']])) . '">' . ((int)$p['pinned'] ? '<span class="tag navy">重要</span> ' : '') . h($p['title']) . '</a></li>'; }
             $h .= '</ul></section>';
         }
     }
     $chat = array_filter(chat_unread_map($uid));
     if ($chat) {
-        $h .= '<section class="card side"><div class="card-head"><h2>新しいチャット</h2></div><ul class="simple">';
+        $h .= '<section class="card side s-chat"><div class="card-head"><h2>新しいチャット</h2></div><ul class="simple">';
         foreach ($chat as $roomId => $n) { $h .= '<li><a href="' . h(url('chat', ['room' => $roomId])) . '">' . h(chat_room_title(chat_room($roomId), $uid)) . '</a><span class="tag red">' . (int)$n . '件</span></li>'; }
         $h .= '</ul></section>';
     }
@@ -207,4 +207,13 @@ function page_tl_img()
     header('Content-Length: ' . filesize($file));
     readfile($file);
     exit;
+}
+
+// 時間帯のあいさつ
+function greeting()
+{
+    $h = (int)date('G');
+    if ($h >= 4 && $h < 11) { return 'おはようございます'; }
+    if ($h >= 11 && $h < 18) { return 'お疲れさまです'; }
+    return 'こんばんは';
 }

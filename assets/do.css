@@ -312,3 +312,117 @@ article.card .body{margin:14px 0;font-size:1rem}
   .tl-file input{max-width:190px}
   .tl-compose-row .btn{margin-left:auto}
 }
+
+/* ====================================================================
+   デザイン 1.2(色・影・角丸を全体に整える。上の指定を上書きする)
+   ==================================================================== */
+:root{
+  --navy:#0f2f6b; --navy-dark:#0a2152; --accent:#1a63d8; --accent-2:#2c9cf0; --bg:#eef2f8;
+  --text:#1f2633; --muted:#6b7487; --line:#e3e8f0; --red:#e0342f;
+  --grad:linear-gradient(135deg,#1048b8 0%,#1a63d8 45%,#2c9cf0 100%);
+  --shadow:0 1px 2px rgba(16,40,90,.05),0 4px 16px rgba(16,40,90,.06);
+  --shadow-h:0 2px 4px rgba(16,40,90,.06),0 10px 28px rgba(16,40,90,.10);
+  --r:14px;
+}
+body{background:radial-gradient(1200px 500px at 10% -10%,#dfe9fb 0%,transparent 60%),radial-gradient(900px 420px at 100% 0%,#e3f1fd 0%,transparent 55%),var(--bg);background-attachment:fixed;letter-spacing:.01em}
+h1,h2{letter-spacing:.02em}
+
+/* 上部:すりガラス+選択中のメニューに下線 */
+.top{background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.6) blur(12px);backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid rgba(15,47,107,.08);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 4px 18px rgba(16,40,90,.05)}
+.brand{font-size:1.18rem;letter-spacing:.02em}
+.menu a{border-radius:10px;color:#3a4356;font-weight:500}
+.menu a:hover{background:rgba(26,99,216,.07);color:var(--accent)}
+.menu a.on{background:rgba(26,99,216,.1);color:var(--accent)}
+.menu a.on::after{content:"";position:absolute;left:14px;right:14px;bottom:-9px;height:3px;border-radius:3px;background:var(--grad)}
+.badge{background:linear-gradient(135deg,#f0524c,#d42a25);box-shadow:0 2px 6px rgba(224,52,47,.35)}
+
+/* カード */
+.card{border:1px solid rgba(15,47,107,.06);border-radius:var(--r);box-shadow:var(--shadow)}
+.card-head h2,.tl-side h2{display:flex;align-items:center;gap:8px}
+table.list th,.week thead th,.month thead th,.week th.who{background:#f5f8fd}
+
+/* ボタン */
+.btn{border-radius:10px;border-color:#d6deea;transition:background .15s,box-shadow .15s,transform .15s}
+.btn.primary{background:var(--grad);border:none;padding:9px 18px;box-shadow:0 4px 12px rgba(26,99,216,.28)}
+.btn.primary:hover{background:var(--grad);filter:brightness(1.06);box-shadow:0 6px 18px rgba(26,99,216,.36);transform:translateY(-1px)}
+.btn.small.primary{padding:5px 12px}
+.tabs a{border-radius:10px}
+.tabs a.on{background:var(--grad);border-color:transparent;box-shadow:0 3px 10px rgba(26,99,216,.25)}
+input[type=text],input[type=password],input[type=search],input[type=number],input[type=date],input[type=time],select,textarea{border-color:#d3dbe8;border-radius:10px;background:#fbfcfe;transition:border-color .15s,box-shadow .15s,background .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px rgba(26,99,216,.14)}
+input[type=file]::file-selector-button{font:inherit;font-size:.82rem;padding:5px 12px;margin-right:8px;border:1px solid #d3dbe8;border-radius:999px;background:#fff;color:var(--accent);cursor:pointer}
+input[type=file]::file-selector-button:hover{background:#f1f6fe}
+
+/* ホームの見出し(あいさつ) */
+.hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;padding:22px 26px;margin-bottom:18px;border-radius:18px;background:var(--grad);color:#fff;box-shadow:0 10px 30px rgba(16,72,184,.25)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none}
+.hero::before{width:260px;height:260px;right:-60px;top:-120px}
+.hero::after{width:160px;height:160px;right:140px;bottom:-110px;background:rgba(255,255,255,.08)}
+.hero .hello{margin:0;color:#fff;font-size:1.35rem}
+.hero-date{margin:0;font-size:.85rem;opacity:.85}
+.hero .tl-avatar.lg{width:52px;height:52px;font-size:1.3rem;box-shadow:0 0 0 3px rgba(255,255,255,.55)}
+
+/* アイコンの色(人ごとに変える) */
+.tl-avatar{background:linear-gradient(135deg,#5b8def,#2f5fd0);color:#fff;font-weight:700;box-shadow:0 2px 6px rgba(16,40,90,.15)}
+.tl-avatar.c1{background:linear-gradient(135deg,#2cc4c4,#0f8fa8)}
+.tl-avatar.c2{background:linear-gradient(135deg,#f7a046,#e3661f)}
+.tl-avatar.c3{background:linear-gradient(135deg,#9b7cf2,#6a4ad6)}
+.tl-avatar.c4{background:linear-gradient(135deg,#f06a8a,#d23c66)}
+.tl-avatar.c5{background:linear-gradient(135deg,#4cc38a,#22985f)}
+
+/* タイムライン */
+.tl-compose{padding:16px 18px}
+.tl-compose textarea{border:none;background:#f4f7fc;border-radius:12px;padding:12px 14px;min-height:84px}
+.tl-compose textarea:focus{background:#fff}
+.tl-post{padding:16px 20px;transition:box-shadow .2s}
+.tl-post:hover{box-shadow:var(--shadow-h)}
+.tl-post.new{border-color:rgba(26,99,216,.35);box-shadow:0 0 0 3px rgba(26,99,216,.10),var(--shadow)}
+.tl-avatar{width:42px;height:42px}
+.tl-avatar.s{width:30px;height:30px}
+.tl-who b{color:var(--navy)}
+.tl-body{font-size:1rem;line-height:1.8}
+.tl-img img{border-radius:12px;border:none;box-shadow:0 2px 10px rgba(16,40,90,.12)}
+.tl-actions{border-top-color:#edf1f7}
+.tl-like{border-color:#e1e7f0;padding:4px 14px;transition:all .15s}
+.tl-like:hover{background:#fff0f5;border-color:#f3b7cb;color:#d6336c}
+.tl-like.on{background:linear-gradient(135deg,#ff6b9a,#e0336f);border-color:transparent;color:#fff;box-shadow:0 3px 10px rgba(224,51,111,.3)}
+.tl-c-body{background:#f3f6fb;border-radius:4px 14px 14px 14px}
+.tl-cform input{border-radius:999px;padding-left:16px}
+.tl-cform .btn{border-radius:999px}
+
+/* 右側のカード:見出しに色付きのアイコン */
+.tl-side .card.side{padding:16px 18px}
+.side h2::before{content:"";flex:0 0 auto;width:28px;height:28px;border-radius:8px;background:var(--grad) center/16px no-repeat}
+.s-circ h2::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E"),linear-gradient(135deg,#4cc38a,#22985f)}
+.s-board h2::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3Cpath d='M8 9h8M8 12h5'/%3E%3C/svg%3E"),linear-gradient(135deg,#f7a046,#e3661f)}
+.s-chat h2::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Ccircle cx='7' cy='12' r='1.8'/%3E%3Ccircle cx='12' cy='12' r='1.8'/%3E%3Ccircle cx='17' cy='12' r='1.8'/%3E%3C/svg%3E"),linear-gradient(135deg,#9b7cf2,#6a4ad6)}
+.s-cal h2::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E"),var(--grad)}
+.side h2::before{background-size:16px,cover;background-position:center;background-repeat:no-repeat}
+.simple li{border-bottom-color:#edf1f7}
+.admin-link a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.7);text-decoration:none;box-shadow:var(--shadow)}
+
+/* 一覧・チャット */
+.row-link{border-bottom-color:#edf1f7;transition:background .15s}
+.row-link:hover{background:#f5f8fe}
+.chat-item.on{background:rgba(26,99,216,.1);color:var(--accent)}
+.chat-log{background:linear-gradient(180deg,#f4f7fc,#eef3fa)}
+.msg-body{border:none;box-shadow:0 1px 3px rgba(16,40,90,.08)}
+.msg.mine .msg-body{background:var(--grad);color:#fff}
+.msg.mine .msg-body a{color:#fff}
+.ev{background:#e8f0fd;color:#14408f}
+.month td.today .mday span{background:var(--grad)}
+
+/* ログイン画面 */
+.login-box .card{padding:28px 30px;box-shadow:0 20px 50px rgba(16,40,90,.12)}
+
+@media (max-width:760px){
+  /* すりガラスは下部メニュー(固定表示)の位置を狂わせるため、スマホでは使わない */
+  .top{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .menu{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  .menu a.on{background:none}
+  .menu a.on::after{left:30%;right:30%;bottom:auto;top:0}
+  .hero{padding:16px 18px;border-radius:14px;gap:12px}
+  .hero .hello{font-size:1.1rem}
+  .hero .tl-avatar.lg{width:42px;height:42px;font-size:1.05rem}
+  .tl-post{padding:14px 15px}
+}

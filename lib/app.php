@@ -8,7 +8,7 @@ ini_set('display_errors', '0');
 date_default_timezone_set('Asia/Tokyo');
 
 define('APP_NAME', 'IPC Do');
-define('APP_VERSION', '1.1.0');
+define('APP_VERSION', '1.2.0');
 define('APP_REPO', 'IPC-Develop/ipc-do');   // 更新の確認先(GitHub Releases)
 define('DATA_DIR', dirname(__DIR__) . '/data');
 define('DB_FILE', DATA_DIR . '/ipcdo.sqlite');
