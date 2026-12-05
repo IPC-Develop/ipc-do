@@ -18,7 +18,7 @@ function page_logo()
 {
     $name = basename(setting('logo'));
     $file = DATA_DIR . '/' . $name;
-    if ($name === '' || !preg_match('/^logo_[a-f0-9]+\.(png|jpg|gif)$/', $name) || !is_file($file)) { header('Location: assets/icon.svg'); exit; }
+    if ($name === '' || !preg_match('/^logo_[a-f0-9]+\.(png|jpg|gif)$/', $name) || !is_file($file)) { header('Location: assets/icon.png?v=2'); exit; }
     $ext = pathinfo($file, PATHINFO_EXTENSION);
     header('Content-Type: ' . ['png' => 'image/png', 'jpg' => 'image/jpeg', 'gif' => 'image/gif'][$ext]);
     header('Cache-Control: public, max-age=604800');

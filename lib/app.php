@@ -246,7 +246,7 @@ function setting_set($k, $v)
 }
 
 function site_name() { $n = setting('site_name'); return $n !== '' ? $n : APP_NAME; }
-function logo_url() { return setting('logo') !== '' ? url('logo') . '&v=' . substr(md5(setting('logo')), 0, 8) : 'assets/icon.svg'; }
+function logo_url() { return setting('logo') !== '' ? url('logo') . '&v=' . substr(md5(setting('logo')), 0, 8) : 'assets/icon.png?v=2'; }
 function feature_on($f) { return setting('use_' . $f) !== '0'; }
 
 function migrate_v1(PDO $pdo)
