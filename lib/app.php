@@ -8,7 +8,9 @@ ini_set('display_errors', '0');
 date_default_timezone_set('Asia/Tokyo');
 
 define('APP_NAME', 'IPC Do');
-define('APP_VERSION', '1.2.0');
+define('APP_VERSION', '1.2.1');
+// 不具合報告・ご要望の受付ページ(アプリ名と版を入れた状態で開く)
+function report_url() { return 'https://ipc-japan.com/report/?app=do&ver=' . rawurlencode(APP_VERSION); }
 define('APP_REPO', 'IPC-Develop/ipc-do');   // 更新の確認先(GitHub Releases)
 define('DATA_DIR', dirname(__DIR__) . '/data');
 define('DB_FILE', DATA_DIR . '/ipcdo.sqlite');
@@ -594,7 +596,7 @@ function layout_start($title, $active = '')
 function layout_end()
 {
     echo '</main><footer class="foot">' . (site_name() !== APP_NAME ? h(site_name()) . ' · ' : '') . (setting('org_name') !== '' ? h(setting('org_name')) . ' · ' : '')
-        . '<a href="' . h(url('about')) . '">' . APP_NAME . ' ' . APP_VERSION . ' · 利用規約</a></footer></body></html>';
+        . '<a href="' . h(url('about')) . '">' . APP_NAME . ' ' . APP_VERSION . ' · 利用規約</a> · <a href="' . h(report_url()) . '" target="_blank" rel="noopener">不具合報告・ご要望</a></footer></body></html>';
 }
 
 function error_page($msg, $code = 400)
