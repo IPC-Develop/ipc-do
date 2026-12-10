@@ -1,6 +1,6 @@
 <?php
 // IPC Do — 簡易SNS・グループウェア(タイムライン・スケジュール・掲示板・回覧板・チャット)の共通部分
-// 配布元:https://github.com/IPC-Develop/ipc-do (無保証。利用規約.txt を参照)
+// 配布元:https://github.com/IPC-Develop/ipc-do-release (無保証。利用規約.txt を参照)
 // PHP 7.4 以上 + PDO SQLite で動く。データは data/ipcdo.sqlite に保存する。
 if (!defined('IPCDO')) { http_response_code(403); exit; }
 
@@ -8,10 +8,10 @@ ini_set('display_errors', '0');
 date_default_timezone_set('Asia/Tokyo');
 
 define('APP_NAME', 'IPC Do');
-define('APP_VERSION', '1.2.1');
+define('APP_VERSION', '1.2.2');
 // 不具合報告・ご要望の受付ページ(アプリ名と版を入れた状態で開く)
 function report_url() { return 'https://ipc-japan.com/report/?app=do&ver=' . rawurlencode(APP_VERSION); }
-define('APP_REPO', 'IPC-Develop/ipc-do');   // 更新の確認先(GitHub Releases)
+define('APP_REPO', 'IPC-Develop/ipc-do-release');   // 更新の確認先(GitHub Releases)
 define('DATA_DIR', dirname(__DIR__) . '/data');
 define('DB_FILE', DATA_DIR . '/ipcdo.sqlite');
 
